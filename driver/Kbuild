@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0
+obj-m := auto_imu.o
+auto_imu-y := auto_imu_main.o auto_imu_synth.o
+
+ccflags-y := -I$(src)/../include -Wall -Werror

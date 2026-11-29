@@ -1,0 +1,30 @@
+# Build outputs & local caches
+build/
+out/
+.cache/
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+*.symvers
+*.order
+.tmp_versions/
+modules.builtin*
+
+# Python & pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Runtime logs (keep directory via .gitkeep)
+logs/*
+!logs/.gitkeep
+
+# Temporary QEMU/test artifacts
+*.tmp
+*.swp
+*~
+.DS_Store

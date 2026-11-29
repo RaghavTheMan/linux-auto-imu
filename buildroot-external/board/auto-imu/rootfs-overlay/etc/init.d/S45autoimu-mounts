@@ -1,0 +1,31 @@
+#!/bin/sh
+# Mount debugfs, tracefs, and optional virtio-9p hostshare at boot.
+
+case "$1" in
+	start)
+		mkdir -p /sys/kernel/debug /sys/kernel/tracing /mnt/host
+		if ! grep -q " /sys/kernel/debug " /proc/mounts; then
+			mount -t debugfs none /sys/kernel/debug 2>/dev/null || true
+		fi
+		if ! grep -q " /sys/kernel/tracing " /proc/mounts; then
+			mount -t tracefs none /sys/kernel/tracing 2>/dev/null || true
+		fi
+		if ! grep -q " /mnt/host " /proc/mounts; then
+			mount -t 9p -o trans=virtio,version=9p2000.L,msize=262144 hostshare /mnt/host 2>/dev/null || true
+		fi
+		;;
+	stop)
+		umount /mnt/host 2>/dev/null || true
+		umount /sys/kernel/tracing 2>/dev/null || true
+		umount /sys/kernel/debug 2>/dev/null || true
+		;;
+	restart|reload)
+		"$0" stop
+		"$0" start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}" >&2
+		exit 1
+		;;
+esac
+exit 0

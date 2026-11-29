@@ -1,0 +1,30 @@
+#!/bin/sh
+# Minimal POSIX zgrep wrapper for BusyBox rootfs (uses zcat | grep).
+if [ "$#" -lt 1 ]; then
+	echo "Usage: zgrep [GREP_OPTS...] PATTERN FILE" >&2
+	exit 2
+fi
+
+last=""
+for arg in "$@"; do
+	last="$arg"
+done
+
+if [ ! -r "$last" ]; then
+	echo "zgrep: cannot read '$last'" >&2
+	exit 2
+fi
+
+# Forward all arguments except the final filename to grep
+set -- "$@"
+count=$#
+i=1
+while [ "$i" -lt "$count" ]; do
+	arg="$1"
+	shift
+	set -- "$@" "$arg"
+	i=$((i + 1))
+done
+shift
+
+zcat "$last" | grep "$@"

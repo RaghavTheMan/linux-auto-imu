@@ -1,0 +1,10 @@
+config BR2_PACKAGE_AUTO_IMU_TOOLS
+	bool "auto-imu-tools"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	help
+	  Zero-dependency C++17 sensor fusion daemon (auto_imu_daemon)
+	  and concurrency/stress tool (auto_imu_stress) for auto_imu.ko.
+
+comment "auto-imu-tools needs a toolchain w/ C++, threads"
+	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_TOOLCHAIN_HAS_THREADS

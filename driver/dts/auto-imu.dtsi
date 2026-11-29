@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Device Tree fragment for the virtual 6-axis automotive IMU platform device.
+ */
+
+/ {
+	auto_imu: auto-imu {
+		compatible = "autoimu,virtual-imu-v1";
+		autoimu,default-rate-hz = <200>;
+		autoimu,accel-range = <1>;	/* 0=2g, 1=4g, 2=8g, 3=16g */
+		autoimu,gyro-range = <1>;	/* 0=250dps, 1=500dps, 2=1000dps, 3=2000dps */
+		autoimu,default-profile = <0>;	/* 0=idle */
+		autoimu,noise-level = <5>;
+		status = "okay";
+	};
+};

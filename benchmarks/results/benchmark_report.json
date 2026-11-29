@@ -1,0 +1,294 @@
+{
+  "generated_utc": "2026-11-29T09:49:56Z",
+  "environment": {
+    "kernel_release": "6.12.27-autoimu-perf",
+    "machine": "aarch64",
+    "qemu_machine": "virt (cortex-a57, TCG)",
+    "vcpus": 2,
+    "memory": "1024M"
+  },
+  "rate_sweep": [
+    {
+      "configured_rate_hz": 100,
+      "measured_rate_hz": 99.985,
+      "samples_processed": 400,
+      "batches_read": 400,
+      "elapsed_sec": 4.001,
+      "latency_us": {
+        "count": 400,
+        "negative_clamped": 0,
+        "min_us": 64.352,
+        "mean_us": 115.488,
+        "p50_us": 110.0,
+        "p95_us": 130.0,
+        "p99_us": 220.0,
+        "p999_us": 2840.304,
+        "max_us": 2840.304
+      },
+      "sample_period_us": {
+        "count": 399,
+        "min_us": 9630.752,
+        "mean_us": 9999.868,
+        "p50_us": 10000.0,
+        "p95_us": 10362.368,
+        "p99_us": 10362.368,
+        "max_us": 10362.368
+      },
+      "overruns": 0,
+      "seq_gap_events": 0
+    },
+    {
+      "configured_rate_hz": 500,
+      "measured_rate_hz": 499.927,
+      "samples_processed": 2000,
+      "batches_read": 2000,
+      "elapsed_sec": 4.001,
+      "latency_us": {
+        "count": 2000,
+        "negative_clamped": 0,
+        "min_us": 46.784,
+        "mean_us": 78.052,
+        "p50_us": 80.0,
+        "p95_us": 110.0,
+        "p99_us": 150.0,
+        "p999_us": 240.0,
+        "max_us": 288.784
+      },
+      "sample_period_us": {
+        "count": 1999,
+        "min_us": 1662.672,
+        "mean_us": 1999.995,
+        "p50_us": 2000.0,
+        "p95_us": 2100.0,
+        "p99_us": 2300.0,
+        "max_us": 2353.296
+      },
+      "overruns": 0,
+      "seq_gap_events": 0
+    },
+    {
+      "configured_rate_hz": 1000,
+      "measured_rate_hz": 1000.14,
+      "samples_processed": 4001,
+      "batches_read": 4001,
+      "elapsed_sec": 4.0,
+      "latency_us": {
+        "count": 4001,
+        "negative_clamped": 0,
+        "min_us": 43.232,
+        "mean_us": 69.758,
+        "p50_us": 70.0,
+        "p95_us": 100.0,
+        "p99_us": 120.0,
+        "p999_us": 270.0,
+        "max_us": 447.68
+      },
+      "sample_period_us": {
+        "count": 4000,
+        "min_us": 641.648,
+        "mean_us": 999.999,
+        "p50_us": 1000.0,
+        "p95_us": 1050.0,
+        "p99_us": 1250.0,
+        "max_us": 1363.104
+      },
+      "overruns": 0,
+      "seq_gap_events": 0
+    }
+  ],
+  "sched_comparison": {
+    "rate_hz": 500,
+    "load_workers": 4,
+    "sched_other": {
+      "policy": "SCHED_OTHER",
+      "sched_fifo": false,
+      "rt_priority": 0,
+      "mlock": false,
+      "configured_rate_hz": 500,
+      "measured_rate_hz": 499.934,
+      "samples_processed": 2000,
+      "elapsed_sec": 4.001,
+      "latency_us": {
+        "count": 2000,
+        "negative_clamped": 0,
+        "min_us": 84.944,
+        "mean_us": 423.779,
+        "p50_us": 130.0,
+        "p95_us": 2350.0,
+        "p99_us": 4350.0,
+        "p999_us": 4450.0,
+        "max_us": 5896.976
+      },
+      "overruns": 0,
+      "seq_gap_events": 0
+    },
+    "sched_fifo": {
+      "policy": "SCHED_FIFO (prio=80, mlockall)",
+      "sched_fifo": true,
+      "rt_priority": 80,
+      "mlock": true,
+      "configured_rate_hz": 500,
+      "measured_rate_hz": 501.425,
+      "samples_processed": 2006,
+      "elapsed_sec": 4.001,
+      "latency_us": {
+        "count": 2006,
+        "negative_clamped": 0,
+        "min_us": 81.968,
+        "mean_us": 127.399,
+        "p50_us": 110.0,
+        "p95_us": 150.0,
+        "p99_us": 290.0,
+        "p999_us": 7000.0,
+        "max_us": 10979.024
+      },
+      "overruns": 0,
+      "seq_gap_events": 0
+    }
+  },
+  "overrun_curve": [
+    {
+      "sleep_ms": 10,
+      "slow_batch": 16,
+      "elapsed_sec": 3.527,
+      "slow_samples_read": 1756,
+      "slow_enqueued": 1761,
+      "slow_overruns": 0,
+      "drop_rate_pct": 0.0,
+      "sysfs_overrun_delta": 0,
+      "fast_samples_read": 1757,
+      "fast_overruns": 0,
+      "fast_seq_gaps": 0
+    },
+    {
+      "sleep_ms": 50,
+      "slow_batch": 16,
+      "elapsed_sec": 3.52,
+      "slow_samples_read": 1104,
+      "slow_enqueued": 1616,
+      "slow_overruns": 142,
+      "drop_rate_pct": 8.077,
+      "sysfs_overrun_delta": 142,
+      "fast_samples_read": 1757,
+      "fast_overruns": 0,
+      "fast_seq_gaps": 0
+    },
+    {
+      "sleep_ms": 100,
+      "slow_batch": 16,
+      "elapsed_sec": 3.611,
+      "slow_samples_read": 560,
+      "slow_enqueued": 1072,
+      "slow_overruns": 732,
+      "drop_rate_pct": 40.576,
+      "sysfs_overrun_delta": 732,
+      "fast_samples_read": 1756,
+      "fast_overruns": 0,
+      "fast_seq_gaps": 0
+    },
+    {
+      "sleep_ms": 250,
+      "slow_batch": 16,
+      "elapsed_sec": 3.758,
+      "slow_samples_read": 224,
+      "slow_enqueued": 736,
+      "slow_overruns": 1141,
+      "drop_rate_pct": 60.788,
+      "sysfs_overrun_delta": 1141,
+      "fast_samples_read": 1757,
+      "fast_overruns": 0,
+      "fast_seq_gaps": 0
+    },
+    {
+      "sleep_ms": 500,
+      "slow_batch": 16,
+      "elapsed_sec": 4.007,
+      "slow_samples_read": 112,
+      "slow_enqueued": 624,
+      "slow_overruns": 1377,
+      "drop_rate_pct": 68.816,
+      "sysfs_overrun_delta": 1377,
+      "fast_samples_read": 1757,
+      "fast_overruns": 0,
+      "fast_seq_gaps": 0
+    }
+  ],
+  "ftrace_snippet": [
+    "# tracer: function",
+    "#",
+    "# entries-in-buffer/entries-written: 187/187   #P:2",
+    "#",
+    " auto_imu_daemon-200     [001] .....    42.170773: auto_imu_apply_config_locked <-auto_imu_ioctl",
+    " auto_imu_daemon-200     [001] .....    42.170874: auto_imu_ioctl <-__arm64_sys_ioctl",
+    " auto_imu_daemon-200     [001] .....    42.171420: auto_imu_ioctl <-__arm64_sys_ioctl",
+    "          <idle>-0       [001] d.h1.    42.175850: auto_imu_timer_cb <-__hrtimer_run_queues",
+    "          <idle>-0       [001] d.h2.    42.175877: auto_imu_synth_next <-auto_imu_timer_cb",
+    "          <idle>-0       [001] d.h2.    42.175911: auto_imu_sin_q15 <-auto_imu_synth_next",
+    "          <idle>-0       [001] d.h2.    42.175917: auto_imu_sin_q15 <-auto_imu_synth_next",
+    " auto_imu_daemon-200     [001] .....    42.176010: auto_imu_poll <-ep_item_poll.isra.0",
+    " auto_imu_daemon-200     [001] .....    42.176144: auto_imu_read <-vfs_read",
+    " auto_imu_daemon-200     [001] .....    42.177218: auto_imu_poll <-ep_item_poll.isra.0",
+    "          <idle>-0       [001] d.h1.    42.180843: auto_imu_timer_cb <-__hrtimer_run_queues",
+    "          <idle>-0       [001] d.h2.    42.180847: auto_imu_synth_next <-auto_imu_timer_cb",
+    "          <idle>-0       [001] d.h2.    42.180849: auto_imu_sin_q15 <-auto_imu_synth_next",
+    "          <idle>-0       [001] d.h2.    42.180850: auto_imu_sin_q15 <-auto_imu_synth_next",
+    " auto_imu_daemon-200     [001] .....    42.180926: auto_imu_poll <-ep_item_poll.isra.0"
+  ],
+  "footprints": {
+    "binaries": [
+      {
+        "name": "auto_imu.ko (perf)",
+        "target_path": "/lib/modules/6.12.27-autoimu-perf/extra/auto_imu.ko",
+        "file_bytes": 36568,
+        "text_bytes": 12894,
+        "data_bytes": 2124,
+        "bss_bytes": 32,
+        "dec_bytes": 15050
+      },
+      {
+        "name": "auto_imu.ko (debug)",
+        "target_path": "/lib/modules/6.12.27-autoimu-debug/extra/auto_imu.ko",
+        "file_bytes": 65976,
+        "text_bytes": 21005,
+        "data_bytes": 8504,
+        "bss_bytes": 576,
+        "dec_bytes": 30085
+      },
+      {
+        "name": "auto_imu_daemon",
+        "target_path": "/usr/bin/auto_imu_daemon",
+        "file_bytes": 55160,
+        "text_bytes": 48317,
+        "data_bytes": 1304,
+        "bss_bytes": 8,
+        "dec_bytes": 49629
+      },
+      {
+        "name": "auto_imu_stress",
+        "target_path": "/usr/bin/auto_imu_stress",
+        "file_bytes": 71624,
+        "text_bytes": 66319,
+        "data_bytes": 1744,
+        "bss_bytes": 16,
+        "dec_bytes": 68079
+      }
+    ],
+    "images": [
+      {
+        "name": "Image-perf",
+        "file_bytes": 17762816,
+        "file_mib": 16.94
+      },
+      {
+        "name": "Image-debug",
+        "file_bytes": 32991744,
+        "file_mib": 31.46
+      },
+      {
+        "name": "rootfs.ext4",
+        "file_bytes": 134217728,
+        "file_mib": 128.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+name: AUTO_IMU
+desc: linux-auto-imu ARM64 QEMU dual-kernel sandbox
