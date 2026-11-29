@@ -178,7 +178,7 @@ Verbatim excerpt from [`benchmarks/results/ftrace_auto_imu.txt`](benchmarks/resu
 
 ---
 
-## Honest Framing: QEMU TCG vs. Physical Silicon & Upstream Linux IIO
+## QEMU TCG vs. Physical Silicon & Upstream Linux IIO
 
 - **QEMU ARM64 TCG vs. Physical Hardware:** `auto_imu.ko` is a virtualized `hrtimer`-driven prototype running under QEMU Tiny Code Generator (TCG) software binary translation. The latency histograms above measure virtualized kernel/userspace scheduling behavior under TCG host jitter—**not** physical SPI/I2C bus transactions, GPIO DRDY interrupt latency, DMA completion, or hard real-time `PREEMPT_RT` SLAs on bare-metal silicon.
 - **Comparison with Upstream Linux IIO (`drivers/iio/imu/`):** In production Linux BSPs, physical 6-axis MEMS IMUs belong in the **Industrial I/O (IIO)** subsystem (using `iio_dev`, `iio_chan_spec`, `iio-trig-hrtimer` or hardware DRDY triggers, `iio_kfifo_buf`, and standard `/sys/bus/iio/devices/iio:deviceX/` ABI). Building `auto_imu.ko` directly on top of `platform_driver`, `cdev`, `kfifo`, `hrtimer`, `wait_queue`, `.poll`, `ioctl`, and `sysfs` `ATTRIBUTE_GROUPS` deliberately exposes and exercises the lower-level kernel concurrency, lifetime, and UAPI mechanisms that IIO abstracts away—making this repository a focused systems engineering proof-of-concept rather than a replacement for upstream IIO drivers. See [`docs/SPEC.md`](docs/SPEC.md) for the full Architecture Decision Log.
